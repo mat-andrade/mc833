@@ -72,6 +72,12 @@ int main(void) {
         snprintf(buf, sizeof(buf), "Hello from server!\nTime: %.24s\r\n", ctime(&ticks));
         (void)write(connfd, buf, strlen(buf));
 
+        // Recebe mensagem do cliente
+        int n = read(connfd, buf, MAXDATASIZE);
+        if (n > 0) {
+            printf("[CLI MSG] %s", buf);
+        }
+
         close(connfd); // fecha só a conexão aceita; servidor segue escutando
     }
 

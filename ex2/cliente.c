@@ -82,6 +82,11 @@ int main(int argc, char **argv) {
         fflush(stdout);
     }
 
+    // Lê mensagem do 
+    fgets(banner, 255, stdin);
+    banner[256] = '\0';
+    write(sockfd, banner, 256);
+
     close(sockfd);
     return 0;
 }
